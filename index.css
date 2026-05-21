@@ -1,0 +1,35 @@
+import { Clock, ClipboardCheck, ShieldCheck, Star } from 'lucide-react'
+import { Container } from './ui'
+
+const stats = [
+  { icon: Clock, value: 'от 30 мин', label: 'Средний приезд мастера' },
+  { icon: ClipboardCheck, value: '12 000+', label: 'Закрытых заявок' },
+  { icon: Star, value: '4.9 / 5', label: 'Средняя оценка работ' },
+  { icon: ShieldCheck, value: '12 мес', label: 'Гарантия на все работы' },
+]
+
+export default function Stats() {
+  return (
+    <section className="bg-brand-900">
+      <Container className="grid grid-cols-2 gap-y-10 py-14 lg:grid-cols-4">
+        {stats.map(({ icon: Icon, value, label }, i) => (
+          <div
+            key={label}
+            className={`reveal flex flex-col items-center px-4 text-center lg:px-8 ${
+              i !== 0 ? 'lg:border-l lg:border-white/10' : ''
+            }`}
+            style={{ transitionDelay: `${i * 90}ms` }}
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-emerald-400">
+              <Icon className="h-5 w-5" />
+            </span>
+            <p className="mt-4 text-3xl font-extrabold tracking-tight text-white">
+              {value}
+            </p>
+            <p className="mt-1 text-sm text-brand-100">{label}</p>
+          </div>
+        ))}
+      </Container>
+    </section>
+  )
+}
